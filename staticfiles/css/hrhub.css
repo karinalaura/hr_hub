@@ -1,0 +1,248 @@
+body {
+    background-color: #f5f6f8;
+}
+
+.navbar-custom {
+    background-color: #020b1d !important;
+    padding-top: 0.2rem;
+    height: 70px;
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+}
+
+.form-container {
+    max-width: 700px;
+}
+
+.login-page {
+    background: #020b1d;
+    width: 100%;
+}
+
+.login-container {
+    max-width: 450px;
+}
+
+.login-card {
+    border: none;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    background: rgba(7, 18, 38, 0.92);
+}
+
+.login-panel-left {
+    background: rgba(255, 255, 255, 0.04);
+    padding: 3rem;
+    color: #f3f7ff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.login-logo {
+    max-width: 140px;
+    margin-bottom: 1.5rem;
+}
+
+.login-platform-label {
+    letter-spacing: 0.25em;
+    font-size: 0.78rem;
+}
+
+.login-hero-title {
+    font-size: clamp(2rem, 2.4vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    color: #ffffff;
+}
+
+.login-hero-copy {
+    color: #c7d2f1;
+    line-height: 1.85;
+    margin-bottom: 2rem;
+    max-width: 540px;
+}
+
+.login-feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+}
+
+.login-feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    color: #e6efff;
+}
+
+.login-feature-item::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: rgba(76, 154, 255, 0.92);
+    margin-top: 0.45rem;
+    flex-shrink: 0;
+}
+
+.login-background-note {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.95rem;
+}
+
+.login-form-panel {
+    background: #081a3c;
+    padding: 2.5rem;
+}
+
+.login-form-panel .card-body {
+    padding: 0;
+}
+
+.login-form-panel .card-header {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: 700;
+    padding: 0;
+    margin-bottom: 1rem;
+}
+
+.login-form-panel label {
+    color: #c9d4ed;
+}
+
+.login-form-panel .form-label {
+    color: #f1f5ff;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.login-form-panel .form-control,
+.login-form-panel input[type="text"],
+.login-form-panel input[type="password"],
+.login-form-panel input[type="email"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.login-form-panel .form-control:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #4d8cff;
+    box-shadow: 0 0 0 0.2rem rgba(77, 140, 255, 0.2);
+    color: #ffffff;
+}
+
+.login-form-panel .form-text,
+.login-form-panel .form-text a {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.login-form-panel .btn-primary {
+    border-radius: 999px;
+    padding: 0.9rem 1rem;
+}
+
+.login-form-panel .btn-primary:hover {
+    background-color: #3f76e2;
+    border-color: #3f76e2;
+}
+
+@media (max-width: 991.98px) {
+    .login-card {
+        border-radius: 1.25rem;
+    }
+
+    .login-panel-left,
+    .login-form-panel {
+        padding: 2rem;
+    }
+
+    .login-feature-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.admin-dashboard-link {
+    font-size: 16px;
+    margin-left: 15px;
+    color: #ffffff;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 40px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #d6d6d6;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-icon {
+    position: absolute;
+    left: -32px;
+    top: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.timeline-content {
+    background: white;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.status-open {
+    background-color: #198754;
+}
+
+.status-pending {
+    background-color: #ffc107;
+    color: black;
+}
+
+.status-resolved {
+    background-color: #0d6efd;
+}
+
+.status-closed {
+    background-color: #6c757d;
+}
+
+.card-header {
+    font-weight: 600;
+}
