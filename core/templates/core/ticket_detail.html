@@ -1,0 +1,268 @@
+{% extends "core/base.html" %}
+
+{% block title %}
+{{ ticket.ticket_no }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <div class="row mb-4">
+
+    <div class="col">
+
+        <h2 class="page-title">
+            Ticket Details
+        </h2>
+
+        <h5 class="text-muted">
+            {{ ticket.ticket_no }}
+        </h5>
+
+    </div>
+
+    <div class="col text-end">
+
+        <a
+            href="{% url back_url %}"
+            class="btn btn-secondary"
+        >
+            ← Back to Tickets
+        </a>
+
+    </div>
+
+</div>
+
+    <div class="row">
+
+        <!-- LEFT COLUMN -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+                    Ticket Information
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-borderless">
+
+                        <tr>
+                            <th>Ticket No:</th>
+                            <td>{{ ticket.ticket_no }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Created By:</th>
+                            <td>{{ ticket.created_by }}</td>
+                        </tr>
+
+                        <tr>
+                        <th>Age:</th>
+                        <td>{{ ticket_age.days }} days</td>
+                        </tr>
+
+                        <tr>
+                            <th>Employee:</th>
+                            <td>{{ ticket.employee }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Category:</th>
+                            <td>{{ ticket.category }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Status:</th>
+                            <td>
+
+                                {% if ticket.status.name == "Open" %}
+                                    <span class="badge status-open">
+                                        {{ ticket.status }}
+                                    </span>
+
+                                {% elif ticket.status.name == "Pending" %}
+                                    <span class="badge status-pending">
+                                        {{ ticket.status }}
+                                    </span>
+
+                                {% elif ticket.status.name == "Resolved" %}
+                                    <span class="badge status-resolved">
+                                        {{ ticket.status }}
+                                    </span>
+
+                                {% else %}
+                                    <span class="badge status-closed">
+                                        {{ ticket.status }}
+                                    </span>
+                                {% endif %}
+
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Subject:</th>
+                            <td>{{ ticket.subject }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Description:</th>
+                            <td>{{ ticket.description }}</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+                    Employee Information
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-borderless">
+
+                        <tr>
+                            <th>Division:</th>
+                            <td>{{ ticket.employee.division }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Employee Type:</th>
+                            <td>{{ ticket.employee.employee_type }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Position:</th>
+                            <td>{{ ticket.employee.position }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Rank:</th>
+                            <td>{{ ticket.employee.rank }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Station Unit:</th>
+                            <td>{{ ticket.employee.station_unit }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Contact:</th>
+                            <td>{{ ticket.employee.phone }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Contact:</th>
+                            <td>{{ ticket.employee.email }}</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+                    Activity Timeline
+                </div>
+
+                <div class="card-body">
+
+                    <p class="mb-3">
+                        <strong>Updates:</strong> {{ updates.count }}
+                    </p>
+
+                    <div class="mb-3">
+                        {% if can_update %}
+                            <a
+                            href="{% url 'add_update' ticket.pk %}"
+                            class="btn btn-primary"
+                            >
+                            Add Update
+                            </a>
+                        {% endif %}
+                    </div>
+
+                    <div class="timeline">
+
+                        {% for update in updates %}
+
+                        <div class="timeline-item">
+
+                            <div class="timeline-content">
+                
+                                <h5>
+
+                                    {% if update.action %}
+                                        {{ update.action }}
+                                    {% else %}
+                                        Update
+                                    {% endif %}
+
+                                </h5>
+                                
+                                {% if update.status_from and update.status_to %}
+                                <div class="mb-2">
+                                    <strong>Status Changed:</strong>
+                                    {{ update.status_from }}
+                                    →
+                                    {{ update.status_to }}
+                                </div>
+                                {% endif %}
+
+                                <p>
+                                    {{ update.note }}
+                                </p>
+
+                                <small class="text-muted">
+
+                                    {{ update.updated_by }}
+
+                                    |
+
+                                    {{ update.created_at|date:"d M Y, h:i A" }}
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        {% empty %}
+
+                        <p>
+                            No updates have been recorded.
+                        </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

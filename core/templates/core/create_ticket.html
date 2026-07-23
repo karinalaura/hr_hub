@@ -1,0 +1,71 @@
+{% extends "core/base.html" %}
+
+{% block title %}
+New Ticket
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4 form-container">
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+
+            New Ticket for {{ employee.first_name }} {{ employee.last_name }}
+
+        </div>
+
+        <div class="card-body">
+
+            <p class="text-muted">
+                Employee ID: {{ employee.employee_id }}
+                {% if employee.badge_no %}
+                    | Badge: {{ employee.badge_no }}
+                {% endif %}
+            </p>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    {{ form.category.label_tag }}
+                    {{ form.category }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.subject.label_tag }}
+                    {{ form.subject }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.description.label_tag }}
+                    {{ form.description }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.assigned_to.label_tag }}
+                    {{ form.assigned_to }}
+                </div>
+
+                <button class="btn btn-primary" type="submit">
+                    Create Ticket
+                </button>
+
+                <a
+                    href="{% url 'employee_detail' employee.pk %}"
+                    class="btn btn-secondary"
+                >
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

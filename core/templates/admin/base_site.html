@@ -1,0 +1,9 @@
+{% extends "admin/base_site.html" %}
+
+{% block branding %}
+
+<h1 id="site_name">
+    <a href="/admin/">HR Hub</a>
+    <a href="{% url 'dashboard' %}" class="admin-dashboard-link">Dashboard</a>
+</h1>
+{% endblock %}

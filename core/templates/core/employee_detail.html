@@ -1,0 +1,302 @@
+{% extends "core/base.html" %}
+
+{% block title %}
+    {{ employee.first_name }} {{ employee.last_name }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2>
+                {% if employee.rank %}
+                    {{ employee.rank }}
+                {% endif %}
+                {{ employee.first_name }} {{ employee.last_name }}
+            </h2>
+
+            <p class="text-muted mb-0">
+
+                Employee ID:
+                <strong>{{ employee.employee_id }}</strong>
+
+                {% if employee.badge_no %}
+                    |
+                    Badge No:
+                    <strong>{{ employee.badge_no }}</strong>
+                {% endif %}
+
+            </p>
+
+        </div>
+
+        <div>
+
+            <a
+                href="{% url 'employee_search' %}"
+                class="btn btn-secondary"
+            >
+                ← Back to Search
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Summary Cards -->
+
+    <div class="row mb-4">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body text-center">
+
+                    <h6>Total Tickets</h6>
+
+                    <h2>{{ total_ticket_count }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body text-center">
+
+                    <h6>Open Tickets</h6>
+
+                    <h2>{{ open_ticket_count }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <!-- Employee Information -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+
+                    Employee Information
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-borderless">
+
+                        <tr>
+                            <th>Employee Type</th>
+                            <td>{{ employee.employee_type }}</td>
+                        </tr>
+                        
+                        {% if employee.rank %}
+                        <tr>
+                            <th>Rank</th>
+                            <td>{{ employee.rank }}</td>
+                        </tr>
+                        {% endif %}
+
+                        {% if employee.position %}
+                        <tr>
+                            <th>Position</th>
+                            <td>{{ employee.position }}</td>
+                        </tr>
+                        {% endif %}
+
+                        <tr>
+                            <th>Division</th>
+                            <td>{{ employee.division }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Station / Unit</th>
+                            <td>{{ employee.station_unit }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Phone</th>
+                            <td>{{ employee.phone|default:"-" }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>{{ employee.email|default:"-" }}</td>
+                        </tr>
+
+                    </table>
+
+                    <div class="d-grid">
+
+                        <a
+                            href="{% url 'edit_employee' employee.pk %}"
+                            class="btn btn-outline-primary"
+                        >
+                            Update Employee Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Ticket History -->
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header d-flex justify-content-between align-items-center">
+
+                    <span>
+                        Ticket History
+                    </span>
+
+                    <a
+                        href="{% url 'create_ticket_from_employee' employee.pk %}"
+                        class="btn btn-primary btn-sm"
+                    >
+                        + New Ticket
+                    </a>
+
+                    <a
+                        href="{% url 'ticket_list' %}?employee={{ employee.pk }}"
+                        class="btn btn-outline-secondary btn-sm"
+                    >
+                        View All Tickets
+                    </a>
+
+                </div>
+
+                <div class="card-body">
+
+                    {% if tickets %}
+
+                    <table class="table table-hover">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Ticket No</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th></th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for ticket in tickets %}
+
+                            <tr>
+
+                                <td>
+                                    {{ ticket.ticket_no }}
+                                </td>
+
+                                <td>
+                                    {{ ticket.category }}
+                                </td>
+
+                                <td>
+
+                                    {% if ticket.status.name == "Open" %}
+                                        <span class="badge bg-success">
+                                            {{ ticket.status }}
+                                        </span>
+
+                                    {% elif ticket.status.name == "Resolved" %}
+                                        <span class="badge bg-primary">
+                                            {{ ticket.status }}
+                                        </span>
+
+                                    {% elif ticket.status.name == "Closed" %}
+                                        <span class="badge bg-secondary">
+                                            {{ ticket.status }}
+                                        </span>
+
+                                    {% else %}
+                                        <span class="badge bg-warning text-dark">
+                                            {{ ticket.status }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {{ ticket.created_at|date:"d M Y" }}
+
+                                </td>
+
+                                <td>
+
+                                    <a
+                                        href="{% url 'ticket_detail' ticket.pk %}"
+                                        class="btn btn-sm btn-outline-primary"
+                                    >
+                                        View
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                    {% else %}
+
+                    <div class="text-center py-4">
+
+                        <p class="text-muted">
+
+                            This employee has no tickets.
+
+                        </p>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

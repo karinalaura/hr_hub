@@ -1,0 +1,149 @@
+{% extends "core/base.html" %}
+
+{% block title %}
+HR Hub Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4 mt-3">HR Hub Dashboard</h1>
+
+        <!-- SUMMARY CARD-->       
+        
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center">
+                        <h5>Total Tickets</h5>
+                        <h2>{{ total_tickets }}</h2>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center">
+                        <h5>Open Tickets</h5>
+                        <h2>{{ open_tickets }}</h2>
+                    </div>
+                </div>
+            </div>
+       
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center">
+                        <h5>Pending Tickets</h5>
+                        <h2>{{ pending_tickets }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center">
+                        <h5>Query Tickets</h5>
+                        <h2>{{ query_tickets }}</h2>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center">
+                        <h5>Resolved Tickets</h5>
+                        <h2>{{ resolved_tickets }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center">
+                        <h5>Closed Tickets</h5>
+                        <h2>{{ closed_tickets }}</h2>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CATEGOTY SUMMARY-->
+
+        <div class="card-shadow-sm">
+            <div class="card-body">
+                <h4 class="mb-3">
+                    Tickets by Category
+                </h4>
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in tickets_by_category %}
+                        <tr>
+                            <td>
+                                {{ item.category__name}}
+                            </td>
+                            <td>
+                                {{ item.total }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- RECENT TICKETS -->
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 class="mb-3">
+                    Recent Tickets
+                </h4>
+
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Ticket No</th>
+                            <th>Employee</th>
+                            <th>Status</th>
+                            <th>Category</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ticket in recent_tickets %}
+                        <tr>
+                            <td>
+                            <a
+                                href="{% url 'ticket_detail' ticket.pk %}"
+                            >
+                                {{ ticket.ticket_no }}
+                            </a>
+                            </td>
+                            <td>
+                                {{ ticket.employee }}
+                            </td>
+                            <td>
+                                {{ ticket.status }}
+                            </td>
+                            <td>
+                                {{ ticket.category }}
+                            </td>
+                            <td>
+                                {{ ticket.created_at }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+{% endblock %}

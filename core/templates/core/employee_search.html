@@ -1,0 +1,109 @@
+{% extends "core/base.html" %}
+
+{% block title %}
+Employee Search
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Employee Search</h2>
+
+    <form method="get">
+
+    <div class="input-group">
+
+        <input
+            type="text"
+            class="form-control"
+            name="q"
+            placeholder="Search by Employee ID, Badge Number or Name"
+            value="{{ query }}"
+            autofocus
+        >
+
+        <button class="btn btn-primary" type="submit">
+            Search
+        </button>
+
+    </div>
+
+    </form>
+
+{% if query %}
+    {% if employees %}
+
+    <p class="text-muted">
+        {{ employees|length }} employee{{ employees|length|pluralize }} found.
+    </p>
+
+    <table class="table table-hover mt-4">
+
+    <thead>
+
+        <tr>
+
+            <th>Employee ID</th>
+            <th>Badge</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Division</th>
+            <th></th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for employee in employees %}
+
+        <tr>
+
+            <td>{{ employee.employee_id }}</td>
+
+            <td>{{ employee.badge_no }}</td>
+
+            <td>{{ employee }}</td>
+
+            <td>{{ employee.employee_type }}</td>
+
+            <td>{{ employee.division }}</td>
+
+            <td>
+
+                <a
+                    class="btn btn-sm btn-primary"
+                    href="{% url 'employee_detail' employee.pk %}"
+                >
+                    View
+                </a>
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+    </table>
+
+    {% else %}
+
+        <div class="alert alert-warning mt-3">
+            No employees were found matching "<strong>{{ query }}</strong>".
+        </div>
+
+    {% endif %}
+
+{% else %}
+
+    <div class="alert alert-info mt-3">
+        Enter an Employee ID, Badge Number or Name to search.
+    </div>
+
+{% endif %}
+
+{% endblock %}

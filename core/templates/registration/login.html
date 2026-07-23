@@ -1,0 +1,93 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Login{% endblock %}
+
+{% block extra_css %}
+<style>
+    html, body {
+        min-height: 100%;
+        background: #020b1d;
+    }
+
+    body {
+        margin: 0;
+    }
+</style>
+{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+
+<div class="login-page mx-n4">
+    <div class="container py-5">
+        <div class="card login-card mx-auto shadow-lg">
+            <div class="row g-0">
+                <div class="col-lg-6 login-panel-left">
+                
+                    <div>
+                        <div class="text-uppercase text-secondary mb-3 login-platform-label">
+                            One Stop Hub Ticket Management System
+                        </div>
+                        <h1 class="login-hero-title">One Stop Shop</h1>
+                        <p class="login-hero-copy">
+                            Centralized system to manage, track and monitor employee queries.
+                        </p>
+                    </div>
+
+                    <ul class="login-feature-list">
+                        <li class="login-feature-item">Employee Search and Record Management.</li>
+                        <li class="login-feature-item">Ticket Management.</li>
+                        <li class="login-feature-item">Employee Self-Service Portal.</li>
+                    </ul>
+
+                    
+                </div>
+
+                <div class="col-lg-6 login-form-panel d-flex align-items-center">
+                    <div class="card-body w-100">
+                        <div class="card-header border-0 px-0 pb-0">
+                            Sign in
+                        </div>
+                        <p class="form-text mb-4 text-white-50">
+                            username: admin | password: password321
+                        </p>
+
+                        <form method="post" novalidate>
+                            {% csrf_token %}
+
+                            {{ form.non_field_errors }}
+
+                            <div class="mb-3">
+                                {{ form.username.label_tag }}
+                                {{ form.username }}
+                                {% if form.username.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.username.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form.password.label_tag }}
+                                {{ form.password }}
+                                {% if form.password.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.password.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <button class="btn btn-primary w-100 mt-3" type="submit">
+                                Login
+                            </button>
+                        </form>
+
+                        <p class="form-text mt-4 text-white-50">
+                            Authorized personnel only.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
